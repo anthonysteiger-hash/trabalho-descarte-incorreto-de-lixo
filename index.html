@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Planeta Limpo | Descarte Consciente</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f8f4;
+    color: #26352b;
+}
+
+header {
+    background: #124b35;
+    color: white;
+    padding: 18px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+}
+
+.logo span {
+    color: #80e69a;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 20px;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+nav a:hover {
+    color: #80e69a;
+}
+
+.hero {
+    min-height: 500px;
+    padding: 100px 10%;
+    background: linear-gradient(90deg, #103f2c, #28794e);
+    color: white;
+    display: flex;
+    align-items: center;
+}
+
+.hero-content {
+    max-width: 650px;
+}
+
+.hero h1 {
+    font-size: 48px;
+    margin-bottom: 20px;
+}
+
+.hero h1 span {
+    color: #8bf0a4;
+}
+
+.hero p {
+    font-size: 18px;
+    line-height: 1.7;
+    margin-bottom: 30px;
+}
+
+.botao {
+    display: inline-block;
+    padding: 14px 25px;
+    background: #7be596;
+    color: #124b35;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: bold;
+    border: none;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.botao:hover {
+    background: white;
+    transform: translateY(-3px);
+}
+
+section {
+    padding: 75px 9%;
+}
+
+.titulo {
+    text-align: center;
+    font-size: 32px;
+    color: #145b3a;
+    margin-bottom: 15px;
+}
+
+.subtitulo {
+    text-align: center;
+    max-width: 700px;
+    margin: 0 auto 40px;
+    color: #65746a;
+    line-height: 1.6;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 22px;
+}
+
+.card {
+    background: white;
+    padding: 28px;
+    border-radius: 14px;
+    box-shadow: 0 4px 15px #0000000d;
+    transition: .3s;
+}
+
+.card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 8px 20px #00000018;
+}
+
+.icone {
+    font-size: 38px;
+    margin-bottom: 15px;
+}
+
+.card h3 {
+    color: #17603c;
+    margin-bottom: 12px;
+}
+
+.card p {
+    line-height: 1.6;
+    color: #65746a;
+}
+
+.problemas {
+    background: #e8f2e9;
+}
+
+.reciclagem {
+    background: white;
+}
+
+.cores {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 15px;
+}
+
+.cor {
+    padding: 23px;
+    border-radius: 12px;
+    color: white;
+    text-align: center;
+    font-weight: bold;
+}
+
+.azul { background: #2475c7; }
+.vermelho { background: #dc4545; }
+.verde { background: #25934e; }
+.amarelo { background: #e8bd28; color: #333; }
+.marrom { background: #98603c; }
+.cinza { background: #737b80; }
+.preto { background: #333; }
+
+.dicas {
+    background: #e8f2e9;
+}
+
+.quiz-container {
+    background: white;
+    max-width: 700px;
+    margin: auto;
+    padding: 35px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px #00000012;
+}
+
+#pergunta {
+    font-size: 21px;
+    margin-bottom: 25px;
+}
+
+.opcoes {
+    display: grid;
+    gap: 12px;
+}
+
+.opcoes button {
+    padding: 15px;
+    border: 2px solid #dce9df;
+    background: #f7faf7;
+    border-radius: 8px;
+    cursor: pointer;
+    text-align: left;
+    font-size: 15px;
+    transition: .2s;
+}
+
+.opcoes button:hover {
+    background: #dff5e4;
+    border-color: #31945b;
+}
+
+.opcoes button:disabled {
+    cursor: default;
+}
+
+#resultado {
+    margin-top: 20px;
+    font-weight: bold;
+    line-height: 1.6;
+}
+
+#proxima {
+    margin-top: 20px;
+    display: none;
+}
+
+footer {
+    background: #0c3022;
+    color: white;
+    text-align: center;
+    padding: 30px;
+    line-height: 1.8;
+}
+
+@media(max-width: 750px) {
+    header {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+    }
+
+    nav a {
+        margin: 0;
+    }
+
+    .hero {
+        padding: 75px 7%;
+    }
+
+    .hero h1 {
+        font-size: 35px;
+    }
+
+    section {
+        padding: 55px 7%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">🌱 Planeta <span>Limpo</span></div>
+
+    <nav>
+        <a href="#inicio">Início</a>
+        <a href="#problemas">Problemas</a>
+        <a href="#reciclagem">Reciclagem</a>
+        <a href="#dicas">Dicas</a>
+        <a href="#quiz">Quiz</a>
+    </nav>
+</header>
+
+<!-- INÍCIO -->
+
+<div class="hero" id="inicio">
+    <div class="hero-content">
+        <h1>O futuro do planeta começa com o <span>descarte correto!</span></h1>
+
+        <p>
+            O descarte incorreto de lixo é um dos grandes problemas
+            ambientais da atualidade. Pequenas atitudes podem transformar
+            o mundo e garantir um futuro melhor para as próximas gerações.
+        </p>
+
+        <a href="#problemas" class="botao">Descubra como ajudar 🌎</a>
+    </div>
+</div>
+
+<!-- PROBLEMAS -->
+
+<section class="problemas" id="problemas">
+
+    <h2 class="titulo">Os perigos do descarte incorreto</h2>
+
+    <p class="subtitulo">
+        Jogar lixo em locais inadequados causa diversos prejuízos
+        ao meio ambiente, aos animais e à saúde humana.
+    </p>
+
+    <div class="cards">
+
+        <div class="card">
+            <div class="icone">🌊</div>
+            <h3>Poluição da água</h3>
+            <p>
+                O lixo jogado em rios e mares contamina a água,
+                prejudica os animais aquáticos e afeta os ecossistemas.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="icone">🌳</div>
+            <h3>Poluição do solo</h3>
+            <p>
+                Resíduos descartados incorretamente podem liberar
+                substâncias prejudiciais e contaminar o solo.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="icone">🐢</div>
+            <h3>Morte de animais</h3>
+            <p>
+                Muitos animais confundem plástico com alimento
+                ou ficam presos em embalagens e outros resíduos.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="icone">🦟</div>
+            <h3>Doenças</h3>
+            <p>
+                O acúmulo de lixo pode atrair ratos e insetos,
+                além de favorecer a proliferação de mosquitos.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+<!-- RECICLAGEM -->
+
+<section class="reciclagem" id="reciclagem">
+
+    <h2 class="titulo">Aprenda a separar o lixo</h2>
+
+    <p class="subtitulo">
+        Cada tipo de material possui uma identificação por cor
+        na coleta seletiva brasileira.
+    </p>
+
+    <div class="cores">
+
+        <div class="cor azul">
+            🔵 AZUL
+            <p>Papel e papelão</p>
+        </div>
+
+        <div class="cor vermelho">
+            🔴 VERMELHO
+            <p>Plástico</p>
+        </div>
+
+        <div class="cor verde">
+            🟢 VERDE
+            <p>Vidro</p>
+        </div>
+
+        <div class="cor amarelo">
+            🟡 AMARELO
+            <p>Metal</p>
+        </div>
+
+        <div class="cor marrom">
+            🟤 MARROM
+            <p>Resíduos orgânicos</p>
+        </div>
+
+        <div class="cor cinza">
+            ⚪ CINZA
+            <p>Resíduos não recicláveis ou misturados</p>
+        </div>
+
+        <div class="cor preto">
+            ⚫ PRETO
+            <p>Madeira</p>
+        </div>
+
+    </div>
+</section>
+
+<!-- DICAS -->
+
+<section class="dicas" id="dicas">
+
+    <h2 class="titulo">Como fazer a diferença?</h2>
+
+    <p class="subtitulo">
+        Confira atitudes simples que ajudam a preservar o meio ambiente.
+    </p>
+
+    <div class="cards">
+
+        <div class="card">
+            <div class="icone">♻️</div>
+            <h3>Recicle</h3>
+            <p>Separe papel, plástico, vidro e metal para facilitar a reciclagem.</p>
+        </div>
+
+        <div class="card">
+            <div class="icone">🛍️</div>
+            <h3>Evite descartáveis</h3>
+            <p>Utilize sacolas reutilizáveis, garrafas e copos permanentes.</p>
+        </div>
+
+        <div class="card">
+            <div class="icone">🔋</div>
+            <h3>Descarte especial</h3>
+            <p>Leve pilhas, baterias e eletrônicos a pontos de coleta apropriados.</p>
+        </div>
+
+        <div class="card">
+            <div class="icone">🌱</div>
+            <h3>Faça compostagem</h3>
+            <p>Aproveite restos de alimentos para produzir adubo orgânico.</p>
+        </div>
+
+    </div>
+</section>
+
+<!-- QUIZ -->
+
+<section id="quiz">
+
+    <h2 class="titulo">🎮 Teste seus conhecimentos!</h2>
+
+    <p class="subtitulo">
+        Responda às perguntas e descubra quanto você sabe
+        sobre o descarte correto de lixo.
+    </p>
+
+    <div class="quiz-container">
+
+        <p id="contador">Pergunta 1 de 5</p>
+
+        <h3 id="pergunta">Carregando pergunta...</h3>
+
+        <div class="opcoes" id="opcoes"></div>
+
+        <p id="resultado"></p>
+
+        <button class="botao" id="proxima" onclick="proximaPergunta()">
+            Próxima pergunta
+        </button>
+
+    </div>
+</section>
+
+<!-- RODAPÉ -->
+
+<footer>
+    <h3>🌱 Planeta Limpo</h3>
+
+    <p>
+        Cuidar do planeta é uma responsabilidade de todos.
+    </p>
+
+    <p>Projeto educativo sobre descarte incorreto de lixo.</p>
+
+    <p>© 2026 - Todos os direitos reservados.</p>
+</footer>
+
+<script>
+
+// QUIZ INTERATIVO
+
+const perguntas = [
+    {
+        pergunta: "Onde devemos descartar garrafas plásticas?",
+        opcoes: ["Lixeira vermelha", "Lixeira azul", "Lixeira marrom"],
+        correta: 0,
+        explicacao: "O plástico deve ser descartado na lixeira vermelha."
+    },
+    {
+        pergunta: "Qual é uma consequência do lixo nos rios?",
+        opcoes: ["Água mais limpa", "Morte de animais aquáticos", "Mais oxigênio"],
+        correta: 1,
+        explicacao: "O lixo pode contaminar a água e prejudicar os animais."
+    },
+    {
+        pergunta: "Onde devemos descartar pilhas usadas?",
+        opcoes: ["No chão", "No lixo orgânico", "Em pontos de coleta específicos"],
+        correta: 2,
+        explicacao: "Pilhas devem ser levadas a pontos de coleta apropriados."
+    },
+    {
+        pergunta: "Qual material pertence à coleta seletiva azul?",
+        opcoes: ["Papel", "Vidro", "Metal"],
+        correta: 0,
+        explicacao: "A cor azul representa papel e papelão."
+    },
+    {
+        pergunta: "Qual atitude ajuda a preservar o meio ambiente?",
+        opcoes: ["Jogar lixo na rua", "Separar os resíduos", "Queimar plástico"],
+        correta: 1,
+        explicacao: "Separar os resíduos facilita a reciclagem e o descarte correto."
+    }
+];
+
+let indice = 0;
+let pontos = 0;
+let respondeu = false;
+
+function carregarPergunta() {
+
+    respondeu = false;
+
+    const p = perguntas[indice];
+
+    document.getElementById("contador").innerText =
+        `Pergunta ${indice + 1} de ${perguntas.length}`;
+
+    document.getElementById("pergunta").innerText = p.pergunta;
+
+    document.getElementById("resultado").innerText = "";
+
+    document.getElementById("proxima").style.display = "none";
+
+    const opcoes = document.getElementById("opcoes");
+
+    opcoes.innerHTML = "";
+
+    p.opcoes.forEach((opcao, i) => {
+
+        const botao = document.createElement("button");
+
+        botao.innerText = opcao;
+
+        botao.onclick = () => verificarResposta(i, botao);
+
+        opcoes.appendChild(botao);
+
+    });
+}
+
+function verificarResposta(escolha, botao) {
+
+    if (respondeu) return;
+
+    respondeu = true;
+
+    const p = perguntas[indice];
+
+    const botoes = document.querySelectorAll(".opcoes button");
+
+    botoes.forEach(b => b.disabled = true);
+
+    if (escolha === p.correta) {
+
+        pontos++;
+
+        botao.style.background = "#b8f5c4";
+
+        document.getElementById("resultado").innerText =
+            "✅ Muito bem! Resposta correta! " + p.explicacao;
+
+    } else {
+
+        botao.style.background = "#ffd0d0";
+
+        botoes[p.correta].style.background = "#b8f5c4";
+
+        document.getElementById("resultado").innerText =
+            "❌ Resposta incorreta. " + p.explicacao;
+
+    }
+
+    document.getElementById("proxima").style.display = "inline-block";
+}
+
+function proximaPergunta() {
+
+    indice++;
+
+    if (indice < perguntas.length) {
+
+        carregarPergunta();
+
+    } else {
+
+        document.getElementById("contador").innerText = "Quiz finalizado!";
+
+        document.getElementById("pergunta").innerText =
+            "Você terminou o desafio!";
+
+        document.getElementById("opcoes").innerHTML = "";
+
+        document.getElementById("resultado").innerText =
+            `🏆 Você acertou ${pontos} de ${perguntas.length} perguntas! ` +
+            (pontos === 5 ? "Parabéns! Você é um defensor do planeta!" :
+            "Continue aprendendo e ajude a proteger o meio ambiente!");
+
+        document.getElementById("proxima").innerText = "Jogar novamente";
+
+        document.getElementById("proxima").onclick = reiniciarQuiz;
+
+    }
+}
+
+function reiniciarQuiz() {
+
+    indice = 0;
+    pontos = 0;
+
+    document.getElementById("proxima").innerText = "Próxima pergunta";
+
+    document.getElementById("proxima").onclick = proximaPergunta;
+
+    carregarPergunta();
+}
+
+// INICIAR SITE
+
+carregarPergunta();
+
+</script>
+
+</body>
+</html>
